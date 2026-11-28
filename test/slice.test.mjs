@@ -40,6 +40,13 @@ test("a .mjs file gets node globals (no no-undef on console/process)", () => {
   assert.equal(r.code, 0, `expected clean .mjs lint, got:\n${r.out}`);
 });
 
+test("rest-sibling omit and underscore caught errors are allowed", () => {
+  // `const { a, ...rest } = obj` (a extracted to omit) and `catch (_error)`
+  // are intentional-unused idioms the `_`/rest tuning should allow.
+  const r = run("test/fixtures/slice/unused-idioms.ts");
+  assert.equal(r.code, 0, `expected idioms allowed, got:\n${r.out}`);
+});
+
 test("literal quotes/apostrophes in JSX copy are allowed", () => {
   // react/no-unescaped-entities is relaxed to forbid only > and } (which are
   // JSX parse errors anyway); quotes in copy render fine and stay allowed.
