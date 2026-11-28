@@ -39,3 +39,10 @@ test("a .mjs file gets node globals (no no-undef on console/process)", () => {
   const r = run("test/fixtures/slice/node-globals.mjs");
   assert.equal(r.code, 0, `expected clean .mjs lint, got:\n${r.out}`);
 });
+
+test("literal quotes/apostrophes in JSX copy are allowed", () => {
+  // react/no-unescaped-entities is relaxed to forbid only > and } (which are
+  // JSX parse errors anyway); quotes in copy render fine and stay allowed.
+  const r = run("test/fixtures/slice/jsx-quotes.tsx");
+  assert.equal(r.code, 0, `expected quotes allowed in JSX, got:\n${r.out}`);
+});
