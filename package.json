@@ -13,7 +13,8 @@
   },
   "exports": {
     ".": "./index.js",
-    "./prettier": "./prettier.js"
+    "./prettier": "./prettier.js",
+    "./lint-staged": "./lint-staged.js"
   },
   "files": [
     "index.js",
@@ -33,7 +34,9 @@
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-unused-imports": "4.4.1",
     "globals": "17.7.0",
+    "lint-staged": "^16.2.4",
     "prettier": "^3.6.2",
+    "simple-git-hooks": "^2.13.1",
     "typescript": "^5.8.3",
     "typescript-eslint": "8.63.0"
   }
