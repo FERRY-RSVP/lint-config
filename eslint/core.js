@@ -29,6 +29,13 @@ export const qualityRules = {
       varsIgnorePattern: "^_",
       args: "after-used",
       argsIgnorePattern: "^_",
+      // Honor the `_` convention uniformly: an intentionally-unused caught
+      // error (`catch (_error)`) is allowed, like unused vars and args.
+      caughtErrors: "all",
+      caughtErrorsIgnorePattern: "^_",
+      // Allow the omit-via-rest idiom: `const { a, ...rest } = obj` doesn't
+      // flag `a`, which is extracted only to exclude it from `rest`.
+      ignoreRestSiblings: true,
     },
   ],
   "@typescript-eslint/no-explicit-any": "off",

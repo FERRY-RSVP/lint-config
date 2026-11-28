@@ -29,7 +29,7 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
    ```jsonc
    // package.json
    "devDependencies": {
-     "@ferryrsvp/lint-config": "github:FERRY-RSVP/lint-config#v1",
+     "@ferryrsvp/lint-config": "git+https://github.com/FERRY-RSVP/lint-config.git#v1",
      "eslint": "9.39.5",
      "prettier": "^3.6.2",
      "lint-staged": "^16.2.4",
@@ -86,6 +86,13 @@ documented to report inconsistently between identical runs. If a repo wants it,
 add `eslint-plugin-import`, enable the rule as a **warning** (never a gate), and
 add an `.eslintrc.json` with the same ignore list as your `.prettierignore`.
 Within-file unused code is already enforced as errors by the presets.
+
+> **Why `git+https://` and not `github:`?** The `github:` shorthand resolves to
+> `ssh://git@github.com/...`, which only works where an SSH key or a git
+> `insteadOf` rewrite is present (e.g. the GitHub Actions build gate). Build
+> environments without one — notably Cloudflare Pages — fail with
+> `Permission denied (publickey)`. The explicit `git+https://` URL always uses
+> https and works everywhere. (This repo is public, so https needs no auth.)
 
 ## Versioning
 
