@@ -54,6 +54,9 @@ export const slice = tseslint.config(
       // React-specific adjustments on top of the shared rules.
       "react/prop-types": "off",
       "react/display-name": "off",
+      // Literal quotes/apostrophes in JSX copy render fine and escaping them
+      // hurts readability; only the genuinely ambiguous characters are flagged.
+      "react/no-unescaped-entities": ["error", { forbid: [">", "}"] }],
       // React 19 ref-as-prop pattern produces false positives here.
       "react-hooks/refs": "off",
     },
