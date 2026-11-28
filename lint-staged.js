@@ -5,5 +5,5 @@
 // Prettier formats those plus JSON/CSS/Markdown.
 export default {
   "*.{ts,tsx,js,jsx}": ["eslint --fix"],
-  "*.{ts,tsx,js,jsx,json,css,md}": ["prettier --write"],
+  "*.{ts,tsx,js,jsx,json,css}": ["prettier --write"],
 };

@@ -9,3 +9,8 @@ docs/
 local-dev/
 ssl/
 *.min.js
+
+# Markdown is prose docs, not code, and some real Markdown files are
+# non-idempotent under Prettier (would wedge `prettier --check` red). Format
+# code, not docs.
+*.md
