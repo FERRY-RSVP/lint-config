@@ -16,18 +16,10 @@ import reactHooks from "eslint-plugin-react-hooks";
 import unusedImports from "eslint-plugin-unused-imports";
 import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
+import { ignores, qualityRules } from "./core.js";
 
 export const slice = tseslint.config(
-  {
-    ignores: [
-      "build/**",
-      "node_modules/**",
-      ".worktrees/**",
-      "docs/**",
-      "local-dev/**",
-      "ssl/**",
-    ],
-  },
+  { ignores },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -56,35 +48,12 @@ export const slice = tseslint.config(
       ...react.configs["jsx-runtime"].rules,
       ...reactHooks.configs.recommended.rules,
 
-      // Unused imports/vars: the actionable, low-false-positive signal for
-      // dead code within a file. Both are errors so the gate enforces them.
-      "no-unused-vars": "off",
-      "@typescript-eslint/no-unused-vars": "off",
-      "unused-imports/no-unused-imports": "error",
-      "unused-imports/no-unused-vars": [
-        "error",
-        {
-          vars: "all",
-          varsIgnorePattern: "^_",
-          args: "after-used",
-          argsIgnorePattern: "^_",
-        },
-      ],
+      // Shared quality signals: unused code as errors + the @ts-comment ban.
+      ...qualityRules,
 
-      // Bad-practice guard: keep type-checking suppressions out of the tree.
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/ban-ts-comment": [
-        "error",
-        {
-          "ts-nocheck": true,
-          "ts-ignore": true,
-          "ts-expect-error": "allow-with-description",
-        },
-      ],
+      // React-specific adjustments on top of the shared rules.
       "react/prop-types": "off",
-      "no-empty": ["warn", { allowEmptyCatch: true }],
       "react/display-name": "off",
-
       // React 19 ref-as-prop pattern produces false positives here.
       "react-hooks/refs": "off",
     },
