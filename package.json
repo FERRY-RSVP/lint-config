@@ -1,0 +1,38 @@
+{
+  "name": "@ferryrsvp/lint-config",
+  "version": "1.0.0",
+  "description": "Shared ESLint + Prettier config for FERRY-RSVP repositories.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": false,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "ferryrsvp": {
+    "policy": "none"
+  },
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "eslint",
+    "prettier.js",
+    "lint-staged.js",
+    "prettierignore"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-unused-imports": "4.4.1",
+    "globals": "17.7.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.63.0"
+  }
+}

@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+
+const run = (file) => {
+  try {
+    const out = execFileSync("npx", ["eslint", file], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    return { code: 0, out };
+  } catch (e) {
+    return { code: e.status ?? 1, out: `${e.stdout ?? ""}${e.stderr ?? ""}` };
+  }
+};
+
+test("clean fixture passes the slice preset", () => {
+  const r = run("test/fixtures/slice/clean.ts");
+  assert.equal(r.code, 0, `expected clean lint, got:\n${r.out}`);
+});
+
+test("an unused import is an error", () => {
+  const r = run("test/fixtures/slice/unused-import.ts");
+  assert.notEqual(r.code, 0, "expected eslint to fail on an unused import");
+  assert.match(r.out, /no-unused-imports/);
+});
+
+test("a @ts-ignore comment is an error", () => {
+  const r = run("test/fixtures/slice/ts-ignore.ts");
+  assert.notEqual(r.code, 0, "expected eslint to fail on @ts-ignore");
+  assert.match(r.out, /ban-ts-comment/);
+});
