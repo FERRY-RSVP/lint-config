@@ -1,0 +1,11 @@
+# FERRY-RSVP shared .prettierignore template.
+# Copy to .prettierignore in each repo (Prettier does not read .gitignore and
+# has no shareable-ignore mechanism). Mirrors the ESLint `ignores` block.
+node_modules/
+build/
+dist/
+.worktrees/
+docs/
+local-dev/
+ssl/
+*.min.js
