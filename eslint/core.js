@@ -7,11 +7,13 @@ import globals from "globals";
 
 export const ignores = [
   "build/**",
+  "dist/**",
   "node_modules/**",
   ".worktrees/**",
   "docs/**",
   "local-dev/**",
   "ssl/**",
+  "**/*.min.js",
 ];
 
 // The language-agnostic quality signals shared by every preset: unused code
