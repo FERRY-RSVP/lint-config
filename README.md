@@ -36,7 +36,6 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
      "simple-git-hooks": "^2.13.1"
    },
    "prettier": "@ferryrsvp/lint-config/prettier",
-   "lint-staged": "@ferryrsvp/lint-config/lint-staged",
    "simple-git-hooks": { "pre-commit": "npx lint-staged" },
    "scripts": {
      "prepare": "simple-git-hooks",
@@ -50,6 +49,13 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
    ```js
    import ferry from "@ferryrsvp/lint-config";
    export default ferry.slice; // or ferry.worker / ferry.library
+   ```
+
+   And `lint-staged.config.js` (lint-staged needs a config file, not a
+   package.json string field):
+
+   ```js
+   export { default } from "@ferryrsvp/lint-config/lint-staged";
    ```
 
    Append repo-specific overrides by spreading:
