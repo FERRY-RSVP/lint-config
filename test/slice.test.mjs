@@ -34,3 +34,8 @@ test("a @ts-ignore comment is an error", () => {
   assert.notEqual(r.code, 0, "expected eslint to fail on @ts-ignore");
   assert.match(r.out, /ban-ts-comment/);
 });
+
+test("a .mjs file gets node globals (no no-undef on console/process)", () => {
+  const r = run("test/fixtures/slice/node-globals.mjs");
+  assert.equal(r.code, 0, `expected clean .mjs lint, got:\n${r.out}`);
+});

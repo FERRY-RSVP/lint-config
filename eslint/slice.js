@@ -23,7 +23,7 @@ export const slice = tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.{ts,tsx,js,jsx}"],
+    files: ["**/*.{ts,tsx,js,jsx,mjs,cjs}"],
     plugins: {
       react,
       "react-hooks": reactHooks,
@@ -59,7 +59,7 @@ export const slice = tseslint.config(
     },
   },
   {
-    files: ["**/*.test.{ts,tsx,js,jsx}"],
+    files: ["**/*.test.{ts,tsx,js,jsx,mjs,cjs}"],
     languageOptions: {
       globals: {
         ...globals.vitest,

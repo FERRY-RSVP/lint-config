@@ -53,7 +53,7 @@ export const makeNodePreset = () =>
     js.configs.recommended,
     ...tseslint.configs.recommended,
     {
-      files: ["**/*.{ts,js}"],
+      files: ["**/*.{ts,js,mjs,cjs}"],
       plugins: { "unused-imports": unusedImports },
       languageOptions: {
         ecmaVersion: 2022,
@@ -63,7 +63,7 @@ export const makeNodePreset = () =>
       rules: { ...qualityRules },
     },
     {
-      files: ["**/*.test.{ts,js}"],
+      files: ["**/*.test.{ts,js,mjs,cjs}"],
       languageOptions: { globals: { ...globals.vitest } },
     },
     eslintConfigPrettier,
