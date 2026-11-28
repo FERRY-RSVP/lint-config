@@ -16,8 +16,11 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
   `eslint --fix` + `prettier --write` on staged files).
 - **A `.prettierignore` template** — `prettierignore` in the package root
   (Prettier can't share an ignore file, so copy it into each repo).
-- The ESLint plugins, Prettier, lint-staged and simple-git-hooks are
-  dependencies of this package, so consuming repos don't list them.
+- The ESLint plugins are dependencies of this package, so consuming repos
+  don't list the 7 plugins or the long config. Consumers do list the four
+  executable tools they run (`eslint`, `prettier`, `lint-staged`,
+  `simple-git-hooks`) as their own devDependencies — a package's transitive
+  binaries are not reliably on a consumer's PATH.
 
 ## Adopt it in a repo
 
@@ -27,7 +30,10 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
    // package.json
    "devDependencies": {
      "@ferryrsvp/lint-config": "github:FERRY-RSVP/lint-config#v1",
-     "eslint": "9.39.5"
+     "eslint": "9.39.5",
+     "prettier": "^3.6.2",
+     "lint-staged": "^16.2.4",
+     "simple-git-hooks": "^2.13.1"
    },
    "prettier": "@ferryrsvp/lint-config/prettier",
    "lint-staged": "@ferryrsvp/lint-config/lint-staged",
