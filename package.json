@@ -19,11 +19,13 @@
   "files": [
     "index.js",
     "eslint",
+    "scripts",
     "prettier.js",
     "lint-staged.js",
     "prettierignore"
   ],
   "scripts": {
+    "gen:import-ban": "node scripts/generate-import-map-ban.mjs",
     "test": "node --test \"test/**/*.test.mjs\""
   },
   "peerDependencies": {

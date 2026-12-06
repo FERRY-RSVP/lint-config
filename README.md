@@ -64,7 +64,10 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
    import ferry from "@ferryrsvp/lint-config";
    export default [
      ...ferry.slice,
-     { files: ["src/legacy/**"], rules: { "unused-imports/no-unused-vars": "off" } },
+     {
+       files: ["src/legacy/**"],
+       rules: { "unused-imports/no-unused-vars": "off" },
+     },
    ];
    ```
 
@@ -75,6 +78,39 @@ auto-fix hook — instead of duplicating plugins and config in every repo.
    npm install
    npx simple-git-hooks
    ```
+
+## Import-map boundary (slice + library presets)
+
+The front end is composed in the browser from separately deployed ES modules;
+React and the other shared dependencies are externalised from each bundle and
+resolved at runtime through the import map by their bare `@esm.sh/<name>`
+specifier (see the workspace README, "How the application runs"). Importing the
+plain npm name (`react` instead of `@esm.sh/react`) bundles a second copy — for
+anything React that breaks hooks and context, and for a slice it is the usual
+cause of a `cannot resolve @...` build failure.
+
+The `slice` and `library` presets enforce this with `no-restricted-imports`:
+every bare specifier the import map owns is an **error** at edit time, with a
+message pointing at the `@esm.sh/*` form to use instead. The `worker` preset
+does **not** carry it — workers bundle from `node_modules` and the import map
+does not apply to them.
+
+The ban list is **derived from `runtime-manifest`**, the single source of truth
+for the import map, so the two never drift. It is generated into
+`eslint/import-map-ban.generated.js` (committed, so `npm install` / lint / test
+need nothing extra). Regenerate it after the manifest's `@esm.sh/*` entries
+change — run this in the workspace, where the `runtime-manifest` sibling is
+checked out:
+
+```bash
+npm run gen:import-ban
+```
+
+A test asserts the committed list matches the live manifest; it fails (with a
+"run `npm run gen:import-ban`" hint) if the manifest moved and the list wasn't
+regenerated. `react/jsx-runtime` and `@ferryrsvp/*` are intentionally **not**
+banned — the former is bundler-injected, the latter is already the correct
+specifier.
 
 ## Opt-in: cross-file unused-module detection
 
