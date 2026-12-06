@@ -16,7 +16,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import unusedImports from "eslint-plugin-unused-imports";
 import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
-import { ignores, qualityRules } from "./core.js";
+import { ignores, qualityRules, importMapRules } from "./core.js";
 
 export const slice = tseslint.config(
   { ignores },
@@ -50,6 +50,10 @@ export const slice = tseslint.config(
 
       // Shared quality signals: unused code as errors + the @ts-comment ban.
       ...qualityRules,
+
+      // Import-map boundary: keep the bare "@esm.sh/*" specifiers; the bare
+      // npm name bundles a second copy. Slices and hosts externalise these.
+      ...importMapRules,
 
       // React-specific adjustments on top of the shared rules.
       "react/prop-types": "off",
