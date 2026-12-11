@@ -53,3 +53,23 @@ test("literal quotes/apostrophes in JSX copy are allowed", () => {
   const r = run("test/fixtures/slice/jsx-quotes.tsx");
   assert.equal(r.code, 0, `expected quotes allowed in JSX, got:\n${r.out}`);
 });
+
+test("literal text in JSX warns (copy belongs in copy modules)", () => {
+  const r = run("test/fixtures/slice/jsx-literal-text.tsx");
+  assert.match(r.out, /react\/jsx-no-literals/);
+});
+
+test("string literal expressions in JSX warn", () => {
+  const r = run("test/fixtures/slice/jsx-literal-expression.tsx");
+  assert.match(r.out, /react\/jsx-no-literals/);
+});
+
+test("t() keys, attributes and separator punctuation are allowed", () => {
+  const r = run("test/fixtures/slice/jsx-copy-keys.tsx");
+  assert.equal(r.out.trim(), "", `expected no findings, got:\n${r.out}`);
+});
+
+test("stories may render literal text", () => {
+  const r = run("test/fixtures/slice/jsx-literal.stories.tsx");
+  assert.equal(r.out.trim(), "", `expected no findings, got:\n${r.out}`);
+});

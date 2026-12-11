@@ -61,6 +61,49 @@ export const slice = tseslint.config(
       // Literal quotes/apostrophes in JSX copy render fine and escaping them
       // hurts readability; only the genuinely ambiguous characters are flagged.
       "react/no-unescaped-entities": ["error", { forbid: [">", "}"] }],
+      // User-facing copy lives in copy/translation modules (src/copy.js read
+      // through useTranslate), not in components. Flags JSX text and string
+      // literals in JSX expressions ({"Book now"}). Attribute strings are left
+      // alone: they're mostly non-copy (className, type, variant). Warn while
+      // repos migrate; promote to error once they lint clean.
+      "react/jsx-no-literals": [
+        "warn",
+        {
+          noStrings: true,
+          ignoreProps: true,
+          // Separators and icon glyphs only — anything a translator would
+          // touch belongs in copy.
+          allowedStrings: [
+            "·",
+            "•",
+            "—",
+            "–",
+            "-",
+            "−",
+            "/",
+            "|",
+            ":",
+            ",",
+            ".",
+            "(",
+            ")",
+            "[",
+            "]",
+            "%",
+            "×",
+            "+",
+            "*",
+            "→",
+            "←",
+            "‹",
+            "›",
+            "▾",
+            "▴",
+            "✓",
+            "✕",
+          ],
+        },
+      ],
       // React 19 ref-as-prop pattern produces false positives here.
       "react-hooks/refs": "off",
     },
@@ -71,6 +114,16 @@ export const slice = tseslint.config(
       globals: {
         ...globals.vitest,
       },
+    },
+  },
+  {
+    // Test and Storybook fixtures render throwaway text by design.
+    files: [
+      "**/*.test.{ts,tsx,js,jsx,mjs,cjs}",
+      "**/*.stories.{ts,tsx,js,jsx}",
+    ],
+    rules: {
+      "react/jsx-no-literals": "off",
     },
   },
   // Prettier owns formatting: turn off every ESLint rule that would conflict.
