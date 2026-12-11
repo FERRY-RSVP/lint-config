@@ -112,6 +112,25 @@ regenerated. `react/jsx-runtime` and `@ferryrsvp/*` are intentionally **not**
 banned — the former is bundler-injected, the latter is already the correct
 specifier.
 
+## Copy stays out of components (slice preset)
+
+User-facing text lives in copy/translation modules (`src/copy.js`, read through
+`useTranslate(copy)` and rendered as `{t("key")}`), not in JSX. The `slice`
+preset enforces this with `react/jsx-no-literals`:
+
+- Flagged: JSX text (`<p>Book now</p>`) and string literals in JSX expressions
+  (`{"Book now"}`, ``{`Book now`}``).
+- Allowed: `t("key")` calls, attribute strings (`className`, `type`, and
+  also `aria-label` / `placeholder` — those still need a manual eye), and
+  separator/icon glyphs (`·`, `—`, `→`, `✓`, …; see the list in
+  `eslint/slice.js`).
+- Off in `*.test.*` and `*.stories.*` files.
+
+It is a **warning** while repos migrate their copy (plain `eslint .` does not
+fail on warnings). Once every slice lints clean it becomes an error. For a
+genuinely untranslatable string, use an inline
+`// eslint-disable-next-line react/jsx-no-literals -- <reason>`.
+
 ## Opt-in: cross-file unused-module detection
 
 `import/no-unused-modules` (flag a module whose exports nothing imports) is
